@@ -6,11 +6,11 @@
     - LLVM Module
 - Util(Core)
     - System call
-- Words(Core, Util)
+- Dict(Core, Util)
     - Dictionary
-    - Native Words
-    - Interpreter
 - Engine(Core, Words)
+    - Native Words
     - Inner Loop
     - Data Stack
     - Return Stack
+    - Interpreter
