@@ -4,14 +4,16 @@
     - LLVM Context
     - LLVM Builder
     - LLVM Module
-- Engine
+- Util(Core)
+    - System call
+- Engine(Core)
     - Inner Loop
-- Words
+- Words(Core)
     - Dictionary
     - Native Words
     - Outer loop?
-- Stack
+- Stack(Core)
     - Data Stack
     - Return Stack
-- Interpreter
+- Interpreter(Core)
     - Engine + Words + Stack
