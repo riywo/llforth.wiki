@@ -8,12 +8,11 @@
     - System call
 - Engine(Core)
     - Inner Loop
-- Words(Core)
+    - Data Stack
+    - Return Stack
+- Words(Core, Util)
     - Dictionary
     - Native Words
     - Outer loop?
-- Stack(Core)
-    - Data Stack
-    - Return Stack
 - Interpreter(Core)
-    - Engine + Words + Stack
+    - Engine + Words
