@@ -1,10 +1,17 @@
 # Components
 
+- Core
+    - LLVM Context
+    - LLVM Builder
+    - LLVM Module
+- Engine
+    - Inner Loop
+- Words
+    - Dictionary
+    - Native Words
+    - Outer loop?
 - Stack
     - Data Stack
     - Return Stack
-- Dictionary
-- ForthVM
-    - Interpreter
-    - Compiler
-
+- Interpreter
+    - Engine + Words + Stack
