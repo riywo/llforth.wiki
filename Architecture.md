@@ -8,7 +8,7 @@
     - System call
 - Dict(Core, Util)
     - Dictionary
-- Engine(Core, Words)
+- Engine(Core, Dict)
     - Native Words
     - Inner Loop
     - Data Stack
