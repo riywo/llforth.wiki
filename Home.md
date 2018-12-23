@@ -1,1 +1,1 @@
-Welcome to the llvm-forth wiki!
+Welcome to the LLForth wiki!
