@@ -39,3 +39,21 @@ It supports three C APIs. See also its [implementation](https://github.com/riywo
 
 ## `libc` - Fundamental APIs
 Since writing results to stdout is obvious, we just need de-fact `libc` library and call `printf()`. Also, LLForth uses some other APIs like `strtoll()` and `strcmp()`, etc. See also [utility functions implementation](https://github.com/riywo/llforth/blob/master/util.h).
+
+# Build
+To integrate those toolchain and libraries, LLForth uses CMake and organizes build steps.
+
+## Compile `lib` and test
+Using [custom target](https://cmake.org/cmake/help/v3.13/command/add_custom_target.html), it invokes `cargo build` command to build `lib`. In [Cargo.toml](https://github.com/riywo/llforth/blob/master/lib/Cargo.toml), it is declared its crate-type is both for Rust and static library, so it generates `liblib.a`. Since this happens outside CMake, we need to mark it as library and specify its location explicitly.
+
+There is [simple integration tests](https://github.com/riywo/llforth/blob/master/lib/tests/read_word.rs) executed following compile. It uses [an example implementation](https://github.com/riywo/llforth/blob/master/lib/examples/read_word/main.rs) to emulate its real use cases by using its C APIs. (We can change it more realistic to call `liblib.a` from Rust CLI)
+
+## Compile `llforthc` and test
+C++ source code for `llforthc` are compiled and generate a Forth compiler. Then, it links with LLVM Core and `lib`.
+
+Now, we can test this compiler is compiling as expected. There are [lots of unit tests](https://github.com/riywo/llforth/tree/master/test/compiler) for `llforhc`. They use `lit` as a test runner and `FileCheck` for inspection. All unit tests are compiled to LLVM IR by `llforthc`, then compiled to object file by `llc` and linked with `lib` by `clang++`. (Note: `lli -extra-archive` doesn't work properly, so we need to use `clang++`)
+
+## Compile `llforth`
+Finally, [`interpreter.fs`](https://github.com/riywo/llforth/blob/master/interpreter.fs) is compiled by `llforthc` and `llc`, then linked with `lib` by CMake (probably `clang++` will be used).
+
+[Unit tests for `llforth`](https://github.com/riywo/llforth/tree/master/test/interpreter) are under construction.
