@@ -56,4 +56,4 @@ Now, we can test this compiler is compiling as expected. There are [lots of unit
 ## Compile `llforth`
 Finally, [`interpreter.fs`](https://github.com/riywo/llforth/blob/master/interpreter.fs) is compiled by `llforthc` and `llc`, then linked with `lib` by CMake (probably `clang++` will be used).
 
-[Unit tests for `llforth`](https://github.com/riywo/llforth/tree/master/test/interpreter) are under construction.
+[Unit tests](https://github.com/riywo/llforth/tree/master/test/interpreter) for `llforth` are under construction.
