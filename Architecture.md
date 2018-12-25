@@ -13,8 +13,9 @@ To make it easy to build the compiler, `llforthc` supports less Forth words than
 
 Once it is compiled to object file and linked with a few dependencies, it works as a Forth interpreter reading words from stdin or a source file and execute it sequentially.
 
-# Standard I/O
-Since `stdio` depends on system calls which are platform specific, we can't implement it in pure LLVM IR. LLForth uses two libraries for `stdio` and links them.
+# Libraries
+Since `stdio` depends on system calls which are platform specific, we can't implement it in pure LLVM IR. Also, some primitive functionalities such as converting string to number should be stolen from well-known implementation 
+. LLForth uses two libraries for those use cases.
 
 ## `lib` - Reading words from stdin
 This is an internal library written in Rust for both `llforth` and `llforthc` to read Forth words from stdin.
@@ -37,4 +38,4 @@ It supports three C APIs. See also its [implementation](https://github.com/riywo
     - Release the `Reader` object pointed by the passed pointer
 
 ## `libc` - Fundamental APIs
-Since writing results to stdout is obvious, we just need de-fact `libc` library and call `printf()`. Also, LLForth uses some other APIs like `putchar()`, `getchar()`, `strtoll()`, etc. See also [utility functions implementation](https://github.com/riywo/llforth/blob/master/util.h).
+Since writing results to stdout is obvious, we just need de-fact `libc` library and call `printf()`. Also, LLForth uses some other APIs like `strtoll()` and `strcmp()`, etc. See also [utility functions implementation](https://github.com/riywo/llforth/blob/master/util.h).
