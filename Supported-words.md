@@ -1,6 +1,6 @@
 # Common words
 - `bye`
-- `throw
+- `throw`
 - `emit`
 - `.`
 - `dup`
