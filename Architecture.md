@@ -63,8 +63,21 @@ This is the only `cpp` file so far and provides compiler functionality from Fort
     - Register the word in the dictionary
 
 ## `llforth`
+The source code is [interpreter.fs](https://github.com/riywo/llforth/blob/master/interpreter.fs) which contains lots of definitions of colon words as a kind of standard libraries and one `main` word definition for actual interpreter logic.
 
+### `main`
+The basic interpreter logic is simple:
 
+- Read word from `lib`
+- Find word definition
+- Execute the word's xt
+- Loop
+
+But, there are some branches:
+
+- If word is not found in the dictionary, it assumes pushing an integer on stack
+- If it is defining a new word, the found word is compiled (stored its xt in dictionary memory)
+- If it is defining a new word but the found word is marked immediate, it is executed (not compiled)
 
 # Libraries
 Since `stdio` depends on system calls which are platform specific, we can't implement it in pure LLVM IR. Also, some primitive functionalities such as converting string to number should be stolen from well-known implementation 
