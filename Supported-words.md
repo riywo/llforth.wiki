@@ -1,4 +1,73 @@
-# `llforthc` - Restricted Forth compiler to LLVM IR
+# Common words
+- `bye`
+- `throw
+- `emit`
+- `.`
+- `dup`
+- `over`
+- `swap`
+- `rot`
+- `drop`
+- `.S`
+- `+`
+- `-`
+- `*`
+- `/`
+- `>`
+- `<`
+- `>=`
+- `<=`
+- `=`
+- `<>`
+- `lit`
+- `skip`
+- `state`
+- `@`
+- `!`
+- `here`
+- `here@`
+- `>r`
+- `r>`
+- `r@`
+- `2>r`
+- `2r>`
+- `i`
+- `j`
+- `docol`
+- `exit`
+- `inbuf`
+- `inbuf@`
+- `word`
+- `prints`
+- `number`
+- `find`
+- `cr`
+- `strcpy`
+- `create`
+- `flag@`
+- `,`
+- `execute`
+- `."`
 
+# Only for `llforthc`
+- `branch`
+- `0branch`
 
-# `llforth` - Forth interpreter written in Forth
+# Only for `llforth`
+- `if`
+- `else`
+- `then`
+- `begin`
+- `until`
+- `0>`
+- `0<`
+- `0=`
+- `1+`
+- `2dup`
+- `2drop`
+- `while`
+- `repeat`
+- `leave`
+- `do`
+- `loop`
+- `+loop`
