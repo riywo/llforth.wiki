@@ -32,24 +32,24 @@ This is happening inside `main` function, so most of words don't need to call ot
 
 The actual implementation of `Jump` depends on other components, so it provides only the interface.
 
-### `stack.h`
+### [`stack.h`](https://github.com/riywo/llforth/blob/master/stack.h)
 Since LLVM doesn't have built-in stack, this component provides stack using global memory array and stack pointer. The implementation is naive and we can improve it by using a register for Top Of Stack (TOS) because TOS is accessed by almost all of operations of Forth.
 
-### `dict.h`
+### [`dict.h`](https://github.com/riywo/llforth/blob/master/dict.h)
 This is component for dictionary which represents Forth words. Currently we use typed struct for word implementation so that the size of word (actually called `xt`) is static and it is easy to store a memory array.
 
 For colon words, it stores an index on the memory array, which is the starting point of the word's implementation.
 
-### `words.h`
+### [`words.h`](https://github.com/riywo/llforth/blob/master/words.h)
 Now we implement lots of words using LLVM APIs. Most of words are "native" words which don't have colon implementation, instead they have native LLVM implementation and pointing its basic block address. All "native" implementations are inside `main` function, too.
 
-### `util.h`
+### [`util.h`](https://github.com/riywo/llforth/blob/master/util.h)
 This component provides functions other than `main` because some implementations are hard in Threaded code, such as branching, stdio, etc. We add lots of functions and they are used by native words.
 
-### `lib.h`
+### [`lib.h`](https://github.com/riywo/llforth/blob/master/lib.h)
 This is a definition of a wrapper class of `lib`. We can split actual implementation from `compiler.cpp`.
 
-### `compiler.cpp`
+### [`compiler.cpp`](https://github.com/riywo/llforth/blob/master/compiler.cpp)
 This is the only `cpp` file so far and provides compiler functionality from Forth to LLVM IR.
 
 - Tokenize
