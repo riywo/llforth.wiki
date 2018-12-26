@@ -73,7 +73,7 @@ The basic interpreter logic is simple:
 - Execute the word's xt
 - Loop
 
-But, there are some branches:
+But, there are some branches, for example:
 
 - If word is not found in the dictionary, it assumes pushing an integer on stack
 - If it is defining a new word, the found word is compiled (stored its xt in dictionary memory)
