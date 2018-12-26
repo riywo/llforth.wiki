@@ -13,6 +13,37 @@ To make it easy to build the compiler, `llforthc` supports less Forth words than
 
 Once it is compiled to object file and linked with a few dependencies, it works as a Forth interpreter reading words from stdin or a source file and execute it sequentially.
 
+# Implementation Architectures
+
+## `llforthc`
+It uses almost all of functions and variables `static`. To avoid confusion, namespace is used by each component.
+
+### [`core.h`](https://github.com/riywo/llforth/blob/master/core.h)
+This provides fundamental variables such as `TheContext` and `Builder`, as well as common types and functions. Giving nice aliases for each LLVM type (`IntType`, `StrType`, etc.) makes it easier to avoid type mismatch.
+
+### [`engine.h`](https://github.com/riywo/llforth/blob/master/engine.h)
+This is the heart of LLForth, *inner loop*. It creates `main` function and some basic blocks, then implements `next` basic block to execute following steps:
+
+- Copy `pc` to `w`
+- Increment `pc`
+- Jump to the next basic block based on `w`
+
+The actual implementation of `Jump` depends on other component, so it provides only the interface.
+
+### `stack.h`
+
+### `dict.h`
+
+### `words.h`
+
+### `util.h`
+
+### `compiler.cpp`
+
+## `llforth`
+
+
+
 # Libraries
 Since `stdio` depends on system calls which are platform specific, we can't implement it in pure LLVM IR. Also, some primitive functionalities such as converting string to number should be stolen from well-known implementation 
 . LLForth uses two libraries for those use cases.
@@ -53,7 +84,7 @@ C++ source code for `llforthc` are compiled and generate a Forth compiler. Then,
 
 Now, we can test this compiler is compiling as expected. There are [lots of unit tests](https://github.com/riywo/llforth/tree/master/test/compiler) for `llforhc`. They use `lit` as a test runner and `FileCheck` for inspection. All unit tests are compiled to LLVM IR by `llforthc`, then compiled to object file by `llc` and linked with `lib` by `clang++`. (Note: `lli -extra-archive` doesn't work properly, so we need to use `clang++`)
 
-## Compile `llforth`
+## Compile `llforth` and test
 Finally, [`interpreter.fs`](https://github.com/riywo/llforth/blob/master/interpreter.fs) is compiled by `llforthc` and `llc`, then linked with `lib` by CMake (probably `clang++` will be used).
 
 [Unit tests](https://github.com/riywo/llforth/tree/master/test/interpreter) for `llforth` are under construction.
