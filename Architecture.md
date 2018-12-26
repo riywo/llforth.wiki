@@ -28,17 +28,39 @@ This is the heart of LLForth, *inner loop*. It creates `main` function and some 
 - Increment `pc`
 - Jump to the next basic block based on `w`
 
-The actual implementation of `Jump` depends on other component, so it provides only the interface.
+This is happening inside `main` function, so most of words don't need to call other functions, which is called [Threaded Code](https://en.wikipedia.org/wiki/Threaded_code).
+
+The actual implementation of `Jump` depends on other components, so it provides only the interface.
 
 ### `stack.h`
+Since LLVM doesn't have built-in stack, this component provides stack using global memory array and stack pointer. The implementation is naive and we can improve it by using a register for Top Of Stack (TOS) because TOS is accessed by almost all of operations of Forth.
 
 ### `dict.h`
+This is component for dictionary which represents Forth words. Currently we use typed struct for word implementation so that the size of word (actually called `xt`) is static and it is easy to store a memory array.
+
+For colon words, it stores an index on the memory array, which is the starting point of the word's implementation.
 
 ### `words.h`
+Now we implement lots of words using LLVM APIs. Most of words are "native" words which don't have colon implementation, instead they have native LLVM implementation and pointing its basic block address. All "native" implementations are inside `main` function, too.
 
 ### `util.h`
+This component provides functions other than `main` because some implementations are hard in Threaded code, such as branching, stdio, etc. We add lots of functions and they are used by native words.
+
+### `lib.h`
+This is a definition of a wrapper class of `lib`. We can split actual implementation from `compiler.cpp`.
 
 ### `compiler.cpp`
+This is the only `cpp` file so far and provides compiler functionality from Forth to LLVM IR.
+
+- Tokenize
+    - Read words from `lib` and mark their types
+    - Some tokens have a following special token, for example `branch`'s next is its goto label
+- Parse
+    - Organize a sequence of tokens to word definitions with sequence of codes
+    - It also takes care of goto label indexes and map
+- Compile
+    - Convert each code one by one to Xt and store them to dictionary memory
+    - Register the word in the dictionary
 
 ## `llforth`
 
